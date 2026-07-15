@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Jacob R. Adams, Associate Director, IT Third-Party Risk.">
+  <meta name="theme-color" content="#071b2b">
+  <title>Jacob R. Adams | IT Third-Party Risk</title>
+  <script>
+    (() => {
+      try {
+        const requestedTheme = new URLSearchParams(window.location.search).get('theme');
+        const savedTheme = localStorage.getItem('portfolio-theme');
+        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = ['light', 'dark'].includes(requestedTheme) ? requestedTheme : (savedTheme || systemTheme);
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy-950: #061621;
+      --navy-900: #071b2b;
+      --navy-800: #0d2b3e;
+      --navy-700: #163e53;
+      --teal-500: #13b8a6;
+      --teal-400: #35d0bd;
+      --teal-100: #d9f7f2;
+      --white: #ffffff;
+      --off-white: #f5f9fa;
+      --slate-700: #405767;
+      --slate-500: #6f8390;
+      --slate-300: #c9d6dc;
+      --border: #dbe5e9;
+      --shadow-sm: 0 12px 35px rgba(7, 27, 43, 0.08);
+      --shadow-lg: 0 28px 70px rgba(7, 27, 43, 0.15);
+      --radius-sm: 14px;
+      --radius-lg: 28px;
+      --container: 1180px;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--off-white);
+      color: var(--navy-900);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    ::selection {
+      background: var(--teal-400);
+      color: var(--navy-950);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 1000;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--navy-900);
+      transform: translateY(-140%);
+      transition: transform 180ms ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--container));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(6, 22, 33, 0.76);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: box-shadow 220ms ease, background 220ms ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(6, 22, 33, 0.94);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-wrap {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+      font-size: 0.92rem;
+      font-weight: 750;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-mark {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(53, 208, 189, 0.5);
+      border-radius: 12px;
+      background: rgba(19, 184, 166, 0.12);
+      color: var(--teal-400);
+      font-weight: 850;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.08);
+      transform: rotate(35deg) translateX(-16px);
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      padding: 10px 12px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.86rem;
+      font-weight: 650;
+      transition: color 180ms ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      right: 12px;
+      bottom: 5px;
+      left: 12px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--teal-400);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 180ms ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible,
+    .nav-link.active {
+      color: var(--white);
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    .theme-toggle {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--teal-400);
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .theme-toggle:hover,
+    .theme-toggle:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(53, 208, 189, 0.55);
+      background: rgba(53, 208, 189, 0.1);
+    }
+
+    .theme-toggle svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    .theme-toggle .sun-icon,
+    :root[data-theme="dark"] .theme-toggle .moon-icon {
+      display: none;
+    }
+
+    :root[data-theme="dark"] .theme-toggle .sun-icon {
+      display: block;
+    }
+
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      display: none;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      width: 20px;
+      height: 2px;
+      display: block;
+      border-radius: 999px;
+      background: currentColor;
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .menu-toggle span {
+      position: relative;
+    }
+
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+
+    .menu-toggle span::before { top: -6px; }
+    .menu-toggle span::after { top: 6px; }
+
+    .menu-toggle[aria-expanded="true"] span { background: transparent; }
+    .menu-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
+
+    .hero {
+      position: relative;
+      min-height: 790px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 150px 0 160px;
+      background:
+        radial-gradient(circle at 75% 28%, rgba(19, 184, 166, 0.17), transparent 28%),
+        radial-gradient(circle at 10% 80%, rgba(53, 208, 189, 0.08), transparent 32%),
+        linear-gradient(135deg, var(--navy-950), var(--navy-900) 54%, #0a2938);
+      color: var(--white);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.16;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to right, transparent, black 50%, transparent);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -170px;
+      bottom: -270px;
+      width: 650px;
+      height: 650px;
+      border: 1px solid rgba(53, 208, 189, 0.17);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 90px rgba(53, 208, 189, 0.025),
+        0 0 0 180px rgba(53, 208, 189, 0.02);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.8fr);
+      align-items: center;
+      gap: 90px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      color: var(--teal-400);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      border-radius: 99px;
+      background: currentColor;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(3.6rem, 8vw, 7.2rem);
+      font-weight: 780;
+      letter-spacing: -0.065em;
+      line-height: 0.92;
+    }
+
+    .hero-title {
+      margin: 25px 0 20px;
+      color: var(--teal-400);
+      font-size: clamp(1.3rem, 2.4vw, 2rem);
+      font-weight: 630;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-intro {
+      max-width: 710px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 22px;
+      overflow: hidden;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 760;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .button::after {
+      content: "→";
+      font-size: 1.05rem;
+      transition: transform 180ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-3px);
+    }
+
+    .button:hover::after,
+    .button:focus-visible::after {
+      transform: translateX(4px);
+    }
+
+    .button-primary {
+      background: var(--teal-400);
+      color: var(--navy-950);
+      box-shadow: 0 12px 35px rgba(19, 184, 166, 0.22);
+    }
+
+    .button-primary:hover,
+    .button-primary:focus-visible {
+      background: #54dfce;
+      box-shadow: 0 16px 42px rgba(19, 184, 166, 0.33);
+    }
+
+    .button-secondary {
+      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--white);
+    }
+
+    .button-secondary:hover,
+    .button-secondary:focus-visible {
+      border-color: rgba(53, 208, 189, 0.6);
+      background: rgba(53, 208, 189, 0.08);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 440px;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 410px;
+      max-width: 100%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(53, 208, 189, 0.2);
+      border-radius: 50%;
+      animation: slow-spin 24s linear infinite;
+    }
+
+    .orbit::before,
+    .orbit::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .orbit::before {
+      inset: 50px;
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+    }
+
+    .orbit::after {
+      top: 20px;
+      left: 84px;
+      width: 10px;
+      height: 10px;
+      background: var(--teal-400);
+      box-shadow: 0 0 24px var(--teal-400);
+    }
+
+    @keyframes slow-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .focus-card {
+      position: relative;
+      z-index: 1;
+      width: min(330px, 86%);
+      padding: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 26px;
+      background: rgba(7, 27, 43, 0.78);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(16px);
+    }
+
+    .focus-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255, 255, 255, 0.56);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .focus-card-header::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--teal-400);
+      box-shadow: 0 0 0 6px rgba(53, 208, 189, 0.1);
+    }
+
+    .focus-card h2 {
+      margin: 22px 0 8px;
+      font-size: 1.65rem;
+      line-height: 1.2;
+    }
+
+    .focus-card > p {
+      margin: 0 0 24px;
+      color: rgba(255, 255, 255, 0.62);
+      font-size: 0.9rem;
+    }
+
+    .framework-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 20px 0 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      list-style: none;
+    }
+
+    .framework-list li {
+      padding: 7px 10px;
+      border: 1px solid rgba(53, 208, 189, 0.22);
+      border-radius: 999px;
+      background: rgba(53, 208, 189, 0.06);
+      color: var(--teal-100);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .metrics-wrap {
+      position: relative;
+      z-index: 3;
+      margin-top: -82px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .metric {
+      min-height: 166px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 26px 22px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .metric:last-child {
+      border-right: 0;
+    }
+
+    .metric-number {
+      color: var(--navy-900);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 820;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    .metric-label {
+      margin-top: 10px;
+      color: var(--slate-500);
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.35;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .section {
+      padding: 120px 0;
+    }
+
+    .section-white {
+      background: var(--white);
+    }
+
+    .section-dark {
+      position: relative;
+      overflow: hidden;
+      background: var(--navy-900);
+      color: var(--white);
+    }
+
+    .section-dark::before {
+      content: "";
+      position: absolute;
+      top: -200px;
+      left: -180px;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: rgba(19, 184, 166, 0.08);
+      filter: blur(1px);
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 58px;
+    }
+
+    .section-heading .kicker {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--teal-500);
+      font-size: 0.75rem;
+      font-weight: 850;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .section-dark .section-heading .kicker {
+      color: var(--teal-400);
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 4.4rem);
+      font-weight: 780;
+      letter-spacing: -0.055em;
+      line-height: 1.04;
+    }
+
+    .section-heading p {
+      margin: 18px 0 0;
+      color: var(--slate-500);
+      font-size: 1.06rem;
+    }
+
+    .section-dark .section-heading p {
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .about-copy .lead {
+      margin: 0;
+      color: var(--navy-900);
+      font-size: clamp(1.25rem, 2.2vw, 1.72rem);
+      font-weight: 590;
+      letter-spacing: -0.025em;
+      line-height: 1.5;
+    }
+
+    .about-copy p:not(.lead) {
+      margin: 24px 0 0;
+      color: var(--slate-700);
+      font-size: 1.02rem;
+    }
+
+    .about-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 34px;
+      border-radius: var(--radius-lg);
+      background: var(--navy-900);
+      color: var(--white);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-panel::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -80px;
+      width: 220px;
+      height: 220px;
+      border: 48px solid rgba(53, 208, 189, 0.08);
+      border-radius: 50%;
+    }
+
+    .about-panel h3 {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 22px;
+      font-size: 1.15rem;
+    }
+
+    .impact-list {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .impact-list li {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.92rem;
+    }
+
+    .impact-list li::before {
+      content: "✓";
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(53, 208, 189, 0.13);
+      color: var(--teal-400);
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    .skills-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .skill-card {
+      padding: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.045);
+      transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(53, 208, 189, 0.34);
+      background: rgba(255, 255, 255, 0.065);
+    }
+
+    .skill-card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .skill-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: rgba(53, 208, 189, 0.1);
+      color: var(--teal-400);
+      font-size: 0.75rem;
+      font-weight: 850;
+      letter-spacing: 0.04em;
+    }
+
+    .skill-card h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tags li {
+      padding: 8px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9px;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 0.78rem;
+      font-weight: 650;
+    }
+
+    .credentials {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .credential-card {
+      padding: 26px 30px;
+      border: 1px solid rgba(53, 208, 189, 0.2);
+      border-radius: 20px;
+      background: rgba(19, 184, 166, 0.07);
+    }
+
+    .credential-card h3 {
+      margin: 0 0 12px;
+      color: var(--teal-400);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .credential-card p {
+      margin: 5px 0;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.9rem;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 26px;
+      margin-left: 16px;
+      padding-left: 45px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      left: 7px;
+      width: 1px;
+      background: linear-gradient(var(--teal-500), var(--border));
+    }
+
+    .role {
+      position: relative;
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      gap: 38px;
+      padding: 34px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: 0 8px 30px rgba(7, 27, 43, 0.045);
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .role::before {
+      content: "";
+      position: absolute;
+      top: 42px;
+      left: -43px;
+      width: 13px;
+      height: 13px;
+      border: 4px solid var(--off-white);
+      border-radius: 50%;
+      background: var(--teal-500);
+      box-shadow: 0 0 0 1px var(--teal-500);
+    }
+
+    .role:hover {
+      transform: translateY(-4px);
+      border-color: rgba(19, 184, 166, 0.4);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .role-meta time {
+      display: inline-flex;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--teal-100);
+      color: #08766d;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .role-meta p {
+      margin: 16px 0 0;
+      color: var(--slate-700);
+      font-size: 0.92rem;
+      font-weight: 760;
+    }
+
+    .role-content h3 {
+      margin: 0;
+      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+
+    .role-content ul {
+      display: grid;
+      gap: 10px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .role-content li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--slate-700);
+      font-size: 0.93rem;
+    }
+
+    .role-content li::before {
+      content: "";
+      position: absolute;
+      top: 0.72em;
+      left: 0;
+      width: 7px;
+      height: 2px;
+      border-radius: 99px;
+      background: var(--teal-500);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      position: relative;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      box-shadow: 0 12px 40px rgba(7, 27, 43, 0.055);
+      isolation: isolate;
+      transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -120px;
+      right: -120px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: var(--teal-100);
+      transition: transform 350ms ease, background 350ms ease;
+    }
+
+    .project-card:hover,
+    .project-card:focus-within {
+      transform: translateY(-9px);
+      border-color: rgba(19, 184, 166, 0.45);
+      box-shadow: 0 26px 60px rgba(7, 27, 43, 0.14);
+    }
+
+    .project-card:hover::before,
+    .project-card:focus-within::before {
+      transform: scale(1.18);
+      background: #c2f3ec;
+    }
+
+    .project-number {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--navy-900);
+      color: var(--teal-400);
+      font-size: 0.76rem;
+      font-weight: 850;
+      letter-spacing: 0.05em;
+    }
+
+    .project-card h3 {
+      max-width: 400px;
+      margin: 30px 0 14px;
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+    }
+
+    .project-card p {
+      margin: 0;
+      color: var(--slate-700);
+      font-size: 0.94rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: auto 0 0;
+      padding: 26px 0 0;
+      list-style: none;
+    }
+
+    .project-tags li {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--off-white);
+      color: var(--slate-700);
+      font-size: 0.76rem;
+      font-weight: 750;
+    }
+
+    .contact {
+      padding: 100px 0;
+      background: var(--navy-900);
+      color: var(--white);
+    }
+
+    .contact-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 50px;
+      overflow: hidden;
+      padding: clamp(38px, 7vw, 74px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 90% 20%, rgba(53, 208, 189, 0.16), transparent 28%),
+        rgba(255, 255, 255, 0.035);
+    }
+
+    .contact-card::after {
+      content: "";
+      position: absolute;
+      right: -100px;
+      bottom: -160px;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(53, 208, 189, 0.14);
+      border-radius: 50%;
+    }
+
+    .contact-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+    }
+
+    .contact-copy .kicker {
+      color: var(--teal-400);
+      font-size: 0.75rem;
+      font-weight: 850;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .contact-copy h2 {
+      margin: 12px 0 16px;
+      font-size: clamp(2.6rem, 6vw, 5.2rem);
+      letter-spacing: -0.06em;
+      line-height: 1;
+    }
+
+    .contact-copy p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.66);
+      font-size: 1rem;
+    }
+
+    .contact-links {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 12px;
+      min-width: 260px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 17px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .contact-link::after {
+      content: "↗";
+      color: var(--teal-400);
+      font-size: 1rem;
+    }
+
+    .contact-link:hover,
+    .contact-link:focus-visible {
+      transform: translateX(5px);
+      border-color: rgba(53, 208, 189, 0.48);
+      background: rgba(53, 208, 189, 0.08);
+    }
+
+    .site-footer {
+      padding: 27px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--navy-950);
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.8rem;
+    }
+
+    .footer-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-top-link {
+      color: var(--teal-400);
+      font-weight: 750;
+      transition: color 180ms ease;
+    }
+
+    .footer-top-link:hover,
+    .footer-top-link:focus-visible {
+      color: var(--white);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 650ms ease, transform 650ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--teal-400);
+      outline-offset: 4px;
+    }
+
+    :root[data-theme="dark"] body {
+      background: #071c29;
+      color: #eef8fa;
+    }
+
+    :root[data-theme="dark"] .section-white {
+      background: #0a2230;
+    }
+
+    :root[data-theme="dark"] .metrics {
+      border-color: #244655;
+      background: #0d2938;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
+    }
+
+    :root[data-theme="dark"] .metric {
+      border-color: #244655;
+    }
+
+    :root[data-theme="dark"] .metric-number,
+    :root[data-theme="dark"] .about-copy .lead {
+      color: #f5fbfc;
+    }
+
+    :root[data-theme="dark"] .metric-label,
+    :root[data-theme="dark"] .section-heading p,
+    :root[data-theme="dark"] .about-copy p:not(.lead) {
+      color: #afc2cb;
+    }
+
+    :root[data-theme="dark"] .about-panel {
+      border: 1px solid #244655;
+      background: #0d2938;
+    }
+
+    :root[data-theme="dark"] .timeline::before {
+      background: linear-gradient(var(--teal-500), #244655);
+    }
+
+    :root[data-theme="dark"] .role,
+    :root[data-theme="dark"] .project-card {
+      border-color: #244655;
+      background: #0d2938;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
+    }
+
+    :root[data-theme="dark"] .role:hover,
+    :root[data-theme="dark"] .project-card:hover {
+      border-color: rgba(53, 208, 189, 0.55);
+      box-shadow: 0 24px 58px rgba(0, 0, 0, 0.26);
+    }
+
+    :root[data-theme="dark"] .role::before {
+      border-color: #071c29;
+    }
+
+    :root[data-theme="dark"] .role-meta time {
+      background: rgba(53, 208, 189, 0.13);
+      color: #7ee8da;
+    }
+
+    :root[data-theme="dark"] .role-meta p,
+    :root[data-theme="dark"] .role-content li,
+    :root[data-theme="dark"] .project-card p {
+      color: #afc2cb;
+    }
+
+    :root[data-theme="dark"] .project-card::before {
+      background: rgba(53, 208, 189, 0.1);
+    }
+
+    :root[data-theme="dark"] .project-card:hover::before {
+      background: rgba(53, 208, 189, 0.16);
+    }
+
+    :root[data-theme="dark"] .project-tags li {
+      background: #143747;
+      color: #c3d4db;
+    }
+
+    @media (max-width: 1040px) {
+      .hero-grid {
+        grid-template-columns: 1fr 360px;
+        gap: 42px;
+      }
+
+      .hero h1 {
+        font-size: clamp(3.5rem, 8vw, 6rem);
+      }
+
+      .metrics {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .metric:nth-child(3) {
+        border-right: 0;
+      }
+
+      .metric:nth-child(-n+3) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .role {
+        grid-template-columns: 185px 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      html {
+        scroll-padding-top: 76px;
+      }
+
+      .menu-toggle {
+        display: grid;
+      }
+
+      .nav-list {
+        position: fixed;
+        inset: 76px 0 auto;
+        max-height: calc(100vh - 76px);
+        display: grid;
+        gap: 2px;
+        overflow-y: auto;
+        padding: 18px 20px 28px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(6, 22, 33, 0.98);
+        transform: translateY(-125%);
+        opacity: 0;
+        visibility: hidden;
+        transition: transform 220ms ease, opacity 220ms ease, visibility 220ms ease;
+      }
+
+      .nav-list.open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .nav-link {
+        padding: 13px 12px;
+        font-size: 1rem;
+      }
+
+      .nav-link::after {
+        right: auto;
+        bottom: 8px;
+        width: 28px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 138px 0 150px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 65px;
+      }
+
+      .hero-copy {
+        max-width: 680px;
+      }
+
+      .hero-visual {
+        min-height: 360px;
+      }
+
+      .orbit {
+        width: 350px;
+      }
+
+      .about-grid,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        gap: 38px;
+      }
+
+      .role {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .role-meta p {
+        margin-top: 10px;
+      }
+
+      .contact-links {
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(calc(100% - 28px), var(--container));
+      }
+
+      .brand-text {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 124px;
+      }
+
+      .hero h1 {
+        font-size: clamp(3.2rem, 17vw, 5rem);
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .hero-visual {
+        min-height: 330px;
+      }
+
+      .orbit {
+        width: 300px;
+      }
+
+      .focus-card {
+        width: min(290px, 90%);
+        padding: 25px;
+      }
+
+      .metrics-wrap {
+        margin-top: -72px;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+        border-radius: 22px;
+      }
+
+      .metric {
+        min-height: 142px;
+        padding: 21px 14px;
+      }
+
+      .metric:nth-child(3) {
+        border-right: 1px solid var(--border);
+      }
+
+      .metric:nth-child(even) {
+        border-right: 0;
+      }
+
+      .metric:nth-child(-n+4) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .metric-number {
+        font-size: 2rem;
+      }
+
+      .section {
+        padding: 90px 0;
+      }
+
+      .section-heading {
+        margin-bottom: 40px;
+      }
+
+      .about-panel,
+      .skill-card,
+      .project-card {
+        padding: 27px;
+      }
+
+      .skills-grid,
+      .credentials,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline {
+        margin-left: 4px;
+        padding-left: 28px;
+      }
+
+      .timeline::before {
+        left: 4px;
+      }
+
+      .role {
+        padding: 26px;
+      }
+
+      .role::before {
+        top: 35px;
+        left: -31px;
+      }
+
+      .project-card {
+        min-height: 340px;
+      }
+
+      .contact {
+        padding: 70px 0;
+      }
+
+      .contact-card {
+        padding: 32px 25px;
+        border-radius: 24px;
+      }
+
+      .contact-link {
+        padding: 15px 16px;
+        font-size: 0.82rem;
+      }
+
+      .footer-wrap {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Jacob R. Adams, home">
+        <span class="brand-mark" aria-hidden="true">JA</span>
+        <span class="brand-text">Jacob R. Adams</span>
+      </a>
+      <div class="header-actions">
+        <nav aria-label="Primary navigation">
+          <ul class="nav-list" id="primary-nav">
+            <li><a class="nav-link active" href="#home">Home</a></li>
+            <li><a class="nav-link" href="#about">About</a></li>
+            <li><a class="nav-link" href="#skills">Skills</a></li>
+            <li><a class="nav-link" href="#experience">Experience</a></li>
+            <li><a class="nav-link" href="#projects">Projects</a></li>
+            <li><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.4 15.2A8.8 8.8 0 0 1 8.8 3.6 8.9 8.9 0 1 0 20.4 15.2Z"></path>
+          </svg>
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.8"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">IT Security · Risk Management · GRC</p>
+          <h1 id="hero-heading">Jacob R.<br>Adams</h1>
+          <p class="hero-title">Associate Director, IT Third-Party Risk</p>
+          <p class="hero-intro">Strategic IT Security and Risk Management leader specializing in Third-Party Risk Management, privacy, and GRC program development within highly regulated biotech and healthcare environments.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Explore my work</a>
+            <a class="button button-secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="orbit" aria-hidden="true"></div>
+          <div class="focus-card">
+            <div class="focus-card-header">Current focus</div>
+            <h2>Third-Party Risk Management</h2>
+            <p>Security, privacy, compliance, and scalable vendor practices.</p>
+            <ul class="framework-list" aria-label="Frameworks">
+              <li>NIST CSF 2.0</li>
+              <li>HIPAA</li>
+              <li>SOX</li>
+              <li>GxP</li>
+              <li>GDPR</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container metrics-wrap" aria-label="Key numbers">
+      <div class="metrics reveal">
+        <div class="metric">
+          <span class="metric-number">70+</span>
+          <span class="metric-label">Vendors monitored</span>
+        </div>
+        <div class="metric">
+          <span class="metric-number">80%</span>
+          <span class="metric-label">Compliance improvement</span>
+        </div>
+        <div class="metric">
+          <span class="metric-number">50+</span>
+          <span class="metric-label">Security standards, policies, procedures</span>
+        </div>
+        <div class="metric">
+          <span class="metric-number">300TB</span>
+          <span class="metric-label">Active PHI/PII data migrated</span>
+        </div>
+        <div class="metric">
+          <span class="metric-number">1,000+</span>
+          <span class="metric-label">Employees across four organizations</span>
+        </div>
+        <div class="metric">
+          <span class="metric-number">$1.5M</span>
+          <span class="metric-label">Budget managed</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="kicker">About me</span>
+          <h2 id="about-heading">Building security programs that support the business.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p class="lead">Experienced in architecting scalable vendor risk frameworks, integrating enterprise GRC tools, and aligning cross-functional teams around security, privacy, and compliance controls.</p>
+            <p>Skilled in NIST CSF 2.0, HIPAA, SOX, GxP, GDPR, and SOC2. Proven ability to develop automated, efficient processes that enhance risk visibility while supporting operational agility.</p>
+          </div>
+          <aside class="about-panel reveal" aria-label="Leadership and program impact">
+            <h3>Leadership &amp; program impact</h3>
+            <ul class="impact-list">
+              <li>Designed, implemented, and operationalized enterprise-wide third-party risk management solution for five biotechnology, startups, and publicly traded companies adhering to HIPAA, SOX, and GDPR compliance.</li>
+              <li>Chaired weekly CAB for 2+ years coordinating 100+ changes annually with stakeholders.</li>
+              <li>Managed a team of 2-10 IT professionals, achieving 100% retention and 100% promotion rate.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="kicker">Skills</span>
+          <h2 id="skills-heading">Security, compliance, and systems expertise.</h2>
+          <p>GRC frameworks, IT security, service management, and enterprise SaaS solutions.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-card-top">
+              <span class="skill-icon" aria-hidden="true">GRC</span>
+              <h3>GRC &amp; Frameworks</h3>
+            </div>
+            <ul class="tags">
+              <li>OneTrust</li><li>Vanta</li><li>Auditboard</li><li>NIST CSF 2.0</li><li>NIST Privacy Framework</li><li>SOC2</li><li>CIS</li><li>HIPAA</li><li>GDPR</li><li>SOX</li><li>GxP</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card-top">
+              <span class="skill-icon" aria-hidden="true">SEC</span>
+              <h3>IT Security</h3>
+            </div>
+            <ul class="tags">
+              <li>Bitglass CASB</li><li>Azure AD Single Sign-On</li><li>ManageEngine Manager Plus</li><li>Nessus Professional</li><li>KnowBe4</li><li>MFA</li><li>RBAC</li><li>AWS S3</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card-top">
+              <span class="skill-icon" aria-hidden="true">IT</span>
+              <h3>IT Management</h3>
+            </div>
+            <ul class="tags">
+              <li>Freshservice</li><li>NinjaRMM</li><li>Atlassian IT Service Management</li><li>Zabbix</li><li>Incident Management</li><li>Change Management</li><li>Problem Management</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-card-top">
+              <span class="skill-icon" aria-hidden="true">SaaS</span>
+              <h3>SaaS Solutions</h3>
+            </div>
+            <ul class="tags">
+              <li>Microsoft 365</li><li>Microsoft Azure</li><li>Atlassian Suite</li><li>Salesforce</li><li>IAM</li><li>Azure File Shares</li><li>VM Management</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="credentials">
+          <article class="credential-card reveal">
+            <h3>Education</h3>
+            <p>Bachelor of Business Administration</p>
+            <p><em>Emphasis in Computer Information Systems</em></p>
+            <p>Bachelor of Psychological Sciences</p>
+          </article>
+          <article class="credential-card reveal">
+            <h3>Certifications</h3>
+            <p>OneTrust Third Party Risk · OneTrust GRC Professional</p>
+            <p>AZ-104 · MS-900 · AZ-900</p>
+            <p>Auditboard | SOXHUB Administrator</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="kicker">Experience</span>
+          <h2 id="experience-heading">A career spanning security, risk, and enterprise IT.</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="role reveal">
+            <div class="role-meta">
+              <time datetime="2025-10">October 2025 – Present</time>
+              <p>Avidity Biosciences, Inc.</p>
+            </div>
+            <div class="role-content">
+              <h3>Associate Director, IT Third-Party Risk</h3>
+              <ul>
+                <li>Lead Avidity’s enterprise Third-Party Risk Management program, overseeing the full lifecycle of vendor risk: intake, due diligence, ongoing monitoring, remediation, and renewal.</li>
+                <li>Integrate and optimize GRC tooling within OneTrust to enable real-time vendor risk visibility and informed decision-making.</li>
+                <li>Collaborate closely with IT, Legal, Compliance, Procurement, and Research to align vendor practices with NIST CSF 2.0, NIST Privacy Framework, HIPAA, GxP, SOX, and GDPR requirements.</li>
+                <li>Build and maintain executive-level dashboards showing monthly KRIs such as assessment throughput, high-risk vendor exposure, remediation status, and risk register trends.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="role reveal">
+            <div class="role-meta">
+              <time datetime="2023-03">March 2023 – October 2025</time>
+              <p>SMCA Consulting</p>
+            </div>
+            <div class="role-content">
+              <h3>Cybersecurity &amp; Compliance Consultant</h3>
+              <ul>
+                <li>Lead implementation and continuous monitoring for third party risk management in OneTrust for 70+ vendors.</li>
+                <li>Oversaw 153 HIPAA and SOC2 controls within Vanta GRC, improving compliance by 80%.</li>
+                <li>Established TPRM program for two healthcare startups, reviewing a total of 43 vendors in 12 months.</li>
+                <li>Developed and published 50+ security standards, policies, procedures for seven organizations adhering to HIPAA and SOX compliance.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="role reveal">
+            <div class="role-meta">
+              <time datetime="2022-02">February 2022 – March 2023</time>
+              <p>Infracore</p>
+            </div>
+            <div class="role-content">
+              <h3>IT Security &amp; Vulnerability Consultant / Enterprise Services Administrator</h3>
+              <ul>
+                <li>Partnered with Infracore’s Chief Operating Officer to establish Infracore’s Cybersecurity division.</li>
+                <li>Published 11 cybersecurity standard operating procedures for customer auditing based on NIST CSF standards.</li>
+                <li>Coordinated NIST CSF assessment and remediated 63 vulnerabilities for a local accounting firm over three months.</li>
+                <li>Led NIST CSF 1.1 assessment for three biotechnology and medical labs with 400+ assets throughout the United States.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="role reveal">
+            <div class="role-meta">
+              <time datetime="2015-11">November 2015 – February 2022</time>
+              <p>Infracore</p>
+            </div>
+            <div class="role-content">
+              <h3>IT Manager / Enterprise Solutions Specialist</h3>
+              <ul>
+                <li>Managed $1.5 million budget, reducing risk and improving security posture while cutting spending by 18%.</li>
+                <li>Implemented Single Sign-On for 12 business applications through Bitglass (Forcepoint) CASB, requiring MFA for all applications and securely managing access to data.</li>
+                <li>Migrated 300TB of active PHI/PII data for HIPAA startup to AWS S3 using AWS Snowball and setup RBAC permissions.</li>
+                <li>Microsoft 365 Migration and MFA rollout for 1000+ employees across four organizations over two years.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="role reveal">
+            <div class="role-meta">
+              <time datetime="2014-05">May 2014 – November 2015</time>
+              <p>Managed Solution</p>
+            </div>
+            <div class="role-content">
+              <h3>Technical Account Manager</h3>
+              <ul>
+                <li>Assisted Biotechnology organization in maintaining HIPAA compliance.</li>
+                <li>Directly supported 14 businesses in the San Diego area as an advisor for security, compliance, and infrastructure.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="role reveal">
+            <div class="role-meta">
+              <time datetime="2010-09">September 2010 – May 2014</time>
+              <p>inSync Computer Solutions · M&amp;T Bank</p>
+            </div>
+            <div class="role-content">
+              <h3>Systems Engineer · Help Desk</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="kicker">Projects</span>
+          <h2 id="projects-heading">Selected security and infrastructure initiatives.</h2>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <span class="project-number">01</span>
+            <h3>Enterprise Third-Party Risk Management</h3>
+            <p>Designed, implemented, and operationalized enterprise-wide third-party risk management solution for five biotechnology, startups, and publicly traded companies adhering to HIPAA, SOX, and GDPR compliance.</p>
+            <ul class="project-tags"><li>OneTrust</li><li>HIPAA</li><li>SOX</li><li>GDPR</li></ul>
+          </article>
+
+          <article class="project-card reveal">
+            <span class="project-number">02</span>
+            <h3>Azure AD Single Sign-On Deployment</h3>
+            <p>Managed Microsoft Azure SSO project for 16 applications, saving $40,000 per year.</p>
+            <ul class="project-tags"><li>Microsoft Azure</li><li>SSO</li><li>16 applications</li><li>$40,000 per year</li></ul>
+          </article>
+
+          <article class="project-card reveal">
+            <span class="project-number">03</span>
+            <h3>AWS S3 Data Migration</h3>
+            <p>Migrated 300TB of active PHI/PII data for HIPAA startup to AWS S3 using AWS Snowball and setup RBAC permissions.</p>
+            <ul class="project-tags"><li>AWS S3</li><li>AWS Snowball</li><li>RBAC</li><li>HIPAA</li></ul>
+          </article>
+
+          <article class="project-card reveal">
+            <span class="project-number">04</span>
+            <h3>NIST CSF Assessment &amp; Remediation</h3>
+            <p>Coordinated NIST CSF assessment and remediated 63 vulnerabilities for a local accounting firm over three months.</p>
+            <ul class="project-tags"><li>NIST CSF</li><li>63 vulnerabilities</li><li>Three months</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-copy">
+            <span class="kicker">Contact</span>
+            <h2 id="contact-heading">Let’s connect.</h2>
+            <p>Strategic IT Security and Risk Management leader specializing in Third-Party Risk Management, privacy, and GRC program development.</p>
+          </div>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:linkedin@jacobadams.email">linkedin@jacobadams.email</a>
+            <a class="contact-link" href="tel:+18585229299">858.522.9299</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <span>Jacob R. Adams · IT Security &amp; Risk Management</span>
+      <a class="footer-top-link" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const header = document.querySelector('.site-header');
+      const themeButton = document.querySelector('.theme-toggle');
+      const menuButton = document.querySelector('.menu-toggle');
+      const navList = document.querySelector('.nav-list');
+      const navLinks = [...document.querySelectorAll('.nav-link')];
+      const sections = [...document.querySelectorAll('main section[id]')];
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const applyTheme = theme => {
+        const activeTheme = theme === 'dark' ? 'dark' : 'light';
+        const isDark = activeTheme === 'dark';
+        document.documentElement.dataset.theme = activeTheme;
+        themeButton.setAttribute('aria-pressed', String(isDark));
+        themeButton.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+        themeButton.title = `Switch to ${isDark ? 'light' : 'dark'} mode`;
+      };
+
+      applyTheme(document.documentElement.dataset.theme);
+
+      themeButton.addEventListener('click', () => {
+        const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        try {
+          localStorage.setItem('portfolio-theme', nextTheme);
+        } catch {
+          // Theme still applies for the current visit if storage is unavailable.
+        }
+      });
+
+      const closeMenu = () => {
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open navigation');
+        navList.classList.remove('open');
+        document.body.classList.remove('menu-open');
+      };
+
+      menuButton.addEventListener('click', () => {
+        const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!isOpen));
+        menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+        navList.classList.toggle('open', !isOpen);
+        document.body.classList.toggle('menu-open', !isOpen);
+      });
+
+      navLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 820) closeMenu();
+      });
+
+      const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 20);
+      updateHeader();
+      window.addEventListener('scroll', updateHeader, { passive: true });
+
+      const revealItems = document.querySelectorAll('.reveal');
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach(item => item.classList.add('visible'));
+      } else {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px' });
+        revealItems.forEach(item => revealObserver.observe(item));
+      }
+
+      if ('IntersectionObserver' in window) {
+        const sectionObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach(link => {
+              link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+            });
+          });
+        }, { rootMargin: '-35% 0px -58%', threshold: 0 });
+        sections.forEach(section => sectionObserver.observe(section));
+      }
+
+    })();
+  </script>
+</body>
+</html>
